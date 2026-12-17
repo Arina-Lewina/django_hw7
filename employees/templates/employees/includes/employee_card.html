@@ -1,0 +1,25 @@
+<article class="employee-card">
+    {% for image in employee.images.all %}
+        {% if forloop.first %}
+            <img class="card-photo" src="{{ image.image.url }}"
+                 alt="Фото {{ employee.last_name }}">
+        {% endif %}
+    {% endfor %}
+    <h3>
+        <a href="{% url 'employees:employee_detail' employee.pk %}">
+            {{ employee.last_name }} {{ employee.first_name }}
+        </a>
+    </h3>
+    <p class="skills">
+        {% for skill in employee.skills.all %}
+            <span class="skill">{{ skill.name }}</span>
+        {% empty %}
+            <span class="muted">Навыки не указаны</span>
+        {% endfor %}
+    </p>
+    <p class="muted">
+        Стаж: {{ employee.tenure_days }} дн. ·
+        {% if employee.workplace %}Стол №{{ employee.workplace.number }}
+        {% else %}Без рабочего места{% endif %}
+    </p>
+</article>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ employee.last_name }} {{ employee.first_name }}{% endblock %}
+
+{% block content %}
+    <article class="employee-page">
+        <h1>{{ employee.last_name }} {{ employee.first_name }}</h1>
+
+        {% for image in employee.images.all %}
+            {% if forloop.first %}
+                <img class="hero" src="{{ image.image.url }}"
+                     alt="Заглавное фото {{ employee.last_name }}">
+            {% endif %}
+        {% endfor %}
+
+        <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+        <p><strong>Должность:</strong> {{ employee.get_position_display }}</p>
+        <p><strong>Дата приёма на работу:</strong> {{ employee.hire_date }}</p>
+        <p><strong>Стаж:</strong> {{ employee.tenure_days }} дн.</p>
+        <p>
+            <strong>Рабочее место:</strong>
+            {% if employee.workplace %}
+                Стол №{{ employee.workplace.number }} — {{ employee.workplace.description }}
+            {% else %}
+                не назначено
+            {% endif %}
+        </p>
+
+        <h2>Навыки и уровни освоения</h2>
+        <ul class="skill-levels">
+            {% for item in employee.skill_levels.all %}
+                <li>{{ item.skill.name }} — {{ item.get_level_display }}</li>
+            {% empty %}
+                <li class="muted">Навыки не указаны.</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Галерея</h2>
+        {% if employee.images.all %}
+            <div class="gallery">
+                {% for image in employee.images.all %}
+                    {% if not forloop.first %}
+                        <figure class="gallery-item">
+                            <img src="{{ image.image.url }}"
+                                 alt="Изображение №{{ image.order }}"
+                                 width="300">
+                            <figcaption>№ {{ image.order }}</figcaption>
+                        </figure>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">Галерея пока пуста.</p>
+        {% endif %}
+    </article>
+{% endblock %}
